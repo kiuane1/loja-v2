@@ -1,0 +1,109 @@
+<!-- 
+MAISON D'OR - CHECKOUT (COM PHP)
+Formulário de finalização.
+ESTA PÁGINA ENVIA DADOS PARA processa.php (integração backend).
+Layout com CSS Grid: formulário + resumo.
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Maison d'Or</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Maison d'Or</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="carrinho.html">Carrinho</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section style="margin-top: 80px;">
+        <h2 class="section-title">Finalizar Compra</h2>
+        
+        <!-- GRID DO CHECKOUT: form (esq) + resumo (dir) -->
+        <div class="checkout-container">
+            
+            <!-- FORMULÁRIO: action="processa.php" envia para backend PHP -->
+            <!-- method="POST" → dados vão no corpo da requisição (mais seguro) -->
+            <form class="checkout-form" action="processa.php" method="POST">
+                
+                <!-- Dados Pessoais -->
+                <h3 style="margin-bottom:20px">Dados</h3>
+                
+                <!-- Grid interno: nome + sobrenome na mesma linha -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nome *</label>
+                        <!-- name="campo" → PHP recebe via $_POST['campo'] -->
+                        <input type="text" name="nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Sobrenome *</label>
+                        <input type="text" name="sobrenome" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>E-mail *</label>
+                    <input type="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Telefone *</label>
+                    <input type="tel" name="telefone" required>
+                </div>
+                
+                <!-- Endereço -->
+                <h3 style="margin:30px 0 20px">Endereço</h3>
+                <div class="form-group">
+                    <label>CEP *</label>
+                    <input type="text" name="cep" required>
+                </div>
+                <div class="form-group">
+                    <label>Endereço *</label>
+                    <input type="text" name="endereco" required>
+                </div>
+                
+                <!-- Pagamento -->
+                <h3 style="margin:30px 0 20px">Pagamento</h3>
+                <div class="form-group">
+                    <label>Forma *</label>
+                    <select name="pagamento" required>
+                        <option value="">Selecione</option>
+                        <option value="cartao">Cartão</option>
+                        <option value="pix">PIX</option>
+                        <option value="boleto">Boleto</option>
+                    </select>
+                </div>
+                
+                <!-- BOTÃO DE ENVIO PARA O PHP -->
+                <button type="submit" class="btn-checkout">Confirmar Pedido</button>
+                
+            </form>
+            
+            <!-- Resumo lateral -->
+            <div class="order-review">
+                <h3>Resumo</h3>
+                <p>2 itens</p>
+                <p style="font-size:18px; color:#c9a961; margin:15px 0;">
+                    <strong>Total: R$ 7.349</strong>
+                </p>
+            </div>
+            
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Maison d'Or</p>
+    </footer>
+
+</body>
+</html>

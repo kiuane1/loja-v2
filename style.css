@@ -1,0 +1,308 @@
+/* ===== RESET BÁSICO ===== */
+/* Remove margens padrão e define box-sizing para facilitar layout */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ===== TIPOGRAFIA E CORES ===== */
+/* Fonte simples, cor de texto e fundo para leitura confortável */
+body {
+    font-family: Arial, sans-serif; /* Fonte padrão que funciona em qualquer sistema */
+    line-height: 1.6; /* Espaçamento entre linhas para legibilidade */
+    color: #333; /* Cinza escuro para texto (menos cansativo que preto puro) */
+    background: #fff; /* Fundo branco para contraste */
+}
+
+/* ===== HEADER FIXO ===== */
+/* Header fixo no topo para navegação sempre acessível */
+header {
+    position: fixed; /* Fixa no topo ao rolar a página */
+    top: 0;
+    width: 100%;
+    background: #fff;
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee; /* Linha sutil para separar do conteúdo */
+    z-index: 100; /* Garante que fique acima de outros elementos */
+}
+
+/* ===== NAVEGAÇÃO COM FLEXBOX ===== */
+/* Flexbox para alinhar logo e links horizontalmente */
+nav {
+    display: flex; /* Ativa Flexbox */
+    justify-content: space-between; /* Logo à esquerda, links à direita */
+    align-items: center; /* Centraliza verticalmente */
+    max-width: 1000px; /* Limita largura em telas grandes */
+    margin: 0 auto; /* Centraliza o nav */
+}
+
+/* Logo com fonte elegante */
+.logo {
+    font-family: 'Great Vibes', cursive; /* Fonte cursiva importada no HTML */
+    font-size: 28px;
+    color: #c9a961; /* Cor dourada para sofisticação */
+    text-decoration: none; /* Remove sublinhado padrão de links */
+}
+
+/* Lista de links sem marcadores */
+.nav-links {
+    display: flex; /* Alinha links horizontalmente */
+    list-style: none; /* Remove bolinhas da lista */
+    gap: 20px; /* Espaçamento entre os links */
+}
+
+/* Estilo básico dos links */
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+}
+
+/* ===== HERO (BANNER) ===== */
+/* Seção principal com imagem de fundo e texto centralizado */
+.hero {
+    height: 80vh; /* Ocupa 80% da altura da tela */
+    display: flex; /* Flexbox para centralizar conteúdo */
+    align-items: center; /* Centraliza verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+    text-align: center;
+    margin-top: 70px; /* Compensa altura do header fixo */
+    background: #fafafa; /* Cor de fallback se imagem não carregar */
+}
+
+.hero h1 {
+    font-size: 36px;
+    font-weight: 300; /* Fonte fina para elegância */
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* Botão simples com borda */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border: 2px solid #c9a961;
+    color: #333;
+    text-decoration: none;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+/* ===== SEÇÕES PADRÃO ===== */
+/* Padding e largura máxima para todas as seções de conteúdo */
+section {
+    padding: 60px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 300;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* ===== CSS GRID OBRIGATÓRIO - CATÁLOGO ===== */
+/* Grid para listar produtos em colunas responsivas */
+.catalog-grid {
+    display: grid; /* ATIVA CSS GRID - REQUISITO OBRIGATÓRIO */
+    
+    /* Cria colunas que se ajustam: mínimo 250px, máximo ocupa espaço disponível */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    
+    /* Linhas com altura automática conforme conteúdo */
+    grid-template-rows: auto;
+    
+    /* Nomeia áreas do grid (opcional, mas demonstra uso do requisito) */
+    grid-template-areas: "item1 item2 item3";
+    
+    /* Espaçamento entre os itens do grid */
+    gap: 30px;
+}
+
+/* Card de produto dentro do grid */
+.product-card {
+    /* grid-area: item1; */ /* Exemplo de uso com grid-template-areas */
+    text-align: center;
+    padding: 20px;
+    border: 1px solid #eee;
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Corta imagem sem distorcer */
+    margin-bottom: 15px;
+}
+
+.product-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.product-card .price {
+    color: #c9a961;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* ===== CSS GRID OBRIGATÓRIO - CARRINHO ===== */
+/* Layout do carrinho: lista de itens (esq) + resumo (dir) */
+.cart-container {
+    display: grid; /* ATIVA CSS GRID - REQUISITO OBRIGATÓRIO */
+    
+    /* Duas colunas: 2 partes para itens, 1 parte para resumo */
+    grid-template-columns: 2fr 1fr;
+    
+    /* Linhas automáticas */
+    grid-template-rows: auto;
+    
+    /* Nomeia áreas para organização clara */
+    grid-template-areas: "items summary";
+    
+    gap: 40px;
+}
+
+.cart-items { grid-area: items; } /* Posiciona na área nomeada */
+.cart-summary { grid-area: summary; }
+
+/* Cada linha do carrinho também usa grid interno */
+.cart-item {
+    display: grid;
+    grid-template-columns: 60px 1fr 80px 100px; /* img, nome, qty, preço */
+    grid-template-areas: "img name qty price";
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    align-items: center;
+}
+
+.cart-item img { grid-area: img; width: 60px; height: 60px; object-fit: cover; }
+.cart-item .name { grid-area: name; }
+.cart-item .qty { grid-area: qty; }
+.cart-item .price { grid-area: price; text-align: right; color: #c9a961; }
+
+/* ===== CSS GRID OBRIGATÓRIO - CHECKOUT ===== */
+/* Formulário de checkout com grid: form (esq) + resumo (dir) */
+.checkout-container {
+    display: grid; /* ATIVA CSS GRID - REQUISITO OBRIGATÓRIO */
+    grid-template-columns: 1.5fr 1fr; /* Form maior que resumo */
+    grid-template-rows: auto;
+    grid-template-areas: "form review";
+    gap: 40px;
+}
+
+.checkout-form { grid-area: form; }
+.order-review { grid-area: review; }
+
+/* Grid interno para campos em linha (ex: nome + sobrenome) */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Duas colunas iguais */
+    gap: 20px;
+}
+
+/* Grupo de campo do formulário */
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 5px; font-size: 14px; }
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+}
+
+/* Botão de submit do checkout */
+.btn-checkout {
+    width: 100%;
+    padding: 15px;
+    background: #c9a961;
+    color: #fff;
+    border: none;
+    font-size: 14px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+/* ===== CSS GRID OBRIGATÓRIO - CLIENTES/PEDIDOS ===== */
+/* Grid para lista de cards (clientes ou pedidos) */
+.list-container {
+    display: grid; /* ATIVA CSS GRID - REQUISITO OBRIGATÓRIO */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-rows: auto;
+    gap: 25px;
+}
+
+/* Card genérico para lista */
+.list-card {
+    padding: 20px;
+    border: 1px solid #eee;
+}
+.list-card h3 { margin-bottom: 15px; font-size: 18px; }
+.list-card p { font-size: 14px; margin-bottom: 8px; color: #666; }
+
+/* Badge de status simples */
+.status {
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 12px;
+    background: #f0f0f0;
+    margin-top: 10px;
+}
+
+/* ===== CSS GRID OBRIGATÓRIO - FICHA DO CLIENTE ===== */
+/* Layout com foto à esquerda e dados à direita */
+.profile-container {
+    display: grid; /* ATIVA CSS GRID - REQUISITO OBRIGATÓRIO */
+    grid-template-columns: 150px 1fr; /* Foto fixa, dados ocupam resto */
+    grid-template-rows: auto;
+    grid-template-areas: "photo details";
+    gap: 30px;
+    align-items: start;
+}
+
+.profile-photo { grid-area: photo; text-align: center; }
+.profile-photo img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; }
+
+.profile-details { grid-area: details; }
+.profile-details .field {
+    display: grid;
+    grid-template-columns: 100px 1fr; /* Label fixo, valor flexível */
+    gap: 10px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.profile-details .field label { color: #999; font-size: 12px; }
+
+/* ===== FOOTER SIMPLES ===== */
+footer {
+    background: #fafafa;
+    padding: 40px 20px;
+    text-align: center;
+    border-top: 1px solid #eee;
+    margin-top: 60px;
+}
+footer p { font-size: 14px; color: #666; margin: 5px 0; }
+
+/* ===== RESPONSIVIDADE MÍNIMA ===== */
+/* Empilha grids em telas menores (mobile) */
+@media (max-width: 768px) {
+    .cart-container,
+    .checkout-container,
+    .profile-container {
+        grid-template-columns: 1fr; /* Uma coluna só */
+        grid-template-areas: unset; /* Remove áreas nomeadas */
+    }
+    
+    .form-row,
+    .profile-details .field {
+        grid-template-columns: 1fr; /* Campos em coluna única */
+    }
+    
+    .nav-links { gap: 10px; font-size: 12px; } /* Links menores no mobile */
+}

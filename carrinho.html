@@ -1,0 +1,79 @@
+<!-- 
+MAISON D'OR - CARRINHO DE COMPRAS
+Lista de itens adicionados, quantidades e total.
+Layout com CSS Grid: itens (esq) + resumo (dir).
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho | Maison d'Or</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Maison d'Or</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="carrinho.html">Carrinho</a></li>
+                <li><a href="checkout.html">Checkout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section style="margin-top: 80px;">
+        <h2 class="section-title">Seu Carrinho</h2>
+        
+        <!-- GRID DO CARRINHO: 2 colunas (itens + resumo) -->
+        <div class="cart-container">
+            
+            <!-- Lista de itens (lado esquerdo) -->
+            <div class="cart-items">
+                
+                <!-- Item 1: usa grid interno para organizar colunas -->
+                <div class="cart-item">
+                    <img src="https://via.placeholder.com/60?text=A" alt="Anel">
+                    <span class="name">Anel La Vie</span>
+                    <span class="qty">
+                        <input type="number" value="1" min="1" style="width:50px">
+                    </span>
+                    <span class="price">R$ 2.450</span>
+                </div>
+                
+                <!-- Item 2 -->
+                <div class="cart-item">
+                    <img src="https://via.placeholder.com/60?text=C" alt="Colar">
+                    <span class="name">Colar Sens</span>
+                    <span class="qty">
+                        <input type="number" value="1" min="1" style="width:50px">
+                    </span>
+                    <span class="price">R$ 4.899</span>
+                </div>
+                
+            </div>
+            
+            <!-- Resumo do pedido (lado direito) -->
+            <div class="cart-summary">
+                <h3>Resumo</h3>
+                <p>Subtotal: <strong>R$ 7.349</strong></p>
+                <p>Frete: <strong>R$ 0,00</strong></p>
+                <p style="font-size:18px; margin:20px 0; color:#c9a961;">
+                    <strong>Total: R$ 7.349</strong>
+                </p>
+                <!-- Botão leva para checkout -->
+                <a href="checkout.html" class="btn" style="display:block; text-align:center;">Finalizar Compra</a>
+            </div>
+            
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Maison d'Or</p>
+    </footer>
+
+</body>
+</html>

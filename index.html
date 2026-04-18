@@ -1,0 +1,85 @@
+<!-- 
+MAISON D'OR - CATÁLOGO DE PRODUTOS
+Página principal com lista de joias.
+Requisitos atendidos: HTML5, CSS Grid, identidade visual.
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8"> <!-- Codificação para acentos -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsivo -->
+    <title>Maison d'Or</title> <!-- Título da aba -->
+    <link rel="stylesheet" href="style.css"> <!-- CSS externo -->
+    <!-- Fonte elegante do Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- HEADER: Logo + Navegação -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Maison d'Or</a> <!-- Logo com link para home -->
+            <ul class="nav-links">
+                <!-- Links para todas as páginas obrigatórias -->
+                <li><a href="index.html">Início</a></li>
+                <li><a href="carrinho.html">Carrinho</a></li>
+                <li><a href="checkout.html">Checkout</a></li>
+                <li><a href="clientes.html">Clientes</a></li>
+                <li><a href="pedidos.html">Pedidos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO: Banner com chamada principal -->
+    <section class="hero">
+        <div>
+            <h1>Joias Finas</h1>
+            <p>Elegância em cada detalhe</p>
+            <a href="#produtos" class="btn">Ver Coleção</a> <!-- Link âncora para produtos -->
+        </div>
+    </section>
+
+    <!-- CATÁLOGO: Grid de produtos (CSS Grid obrigatório) -->
+    <section id="produtos">
+        <h2 class="section-title">Coleções</h2>
+        <!-- Container com class="catalog-grid" → aplica display:grid no CSS -->
+        <div class="catalog-grid">
+            
+            <!-- Produto 1 -->
+            <div class="product-card">
+                <!-- Imagem placeholder (substituir por imagens reais) -->
+                <img src="https://via.placeholder.com/300x200?text=Anel" alt="Anel">
+                <h3>Anel La Vie</h3>
+                <p class="price">R$ 2.450</p>
+                <!-- Link simples para adicionar ao carrinho (simulação) -->
+                <a href="carrinho.html?add=1" class="btn">Adicionar</a>
+            </div>
+            
+            <!-- Produto 2 -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x200?text=Colar" alt="Colar">
+                <h3>Colar Sens</h3>
+                <p class="price">R$ 4.899</p>
+                <a href="carrinho.html?add=2" class="btn">Adicionar</a>
+            </div>
+            
+            <!-- Produto 3 -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x200?text=Brinco" alt="Brinco">
+                <h3>Brinco Fleur</h3>
+                <p class="price">R$ 1.200</p>
+                <a href="carrinho.html?add=3" class="btn">Adicionar</a>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- FOOTER: Informações básicas -->
+    <footer>
+        <p><strong>Maison d'Or</strong> • Joias que contam histórias</p>
+        <p>contato@maisondor.com.br • (11) 99999-9999</p>
+        <p>&copy; 2024 - Todos os direitos reservados</p>
+    </footer>
+
+</body>
+</html>
