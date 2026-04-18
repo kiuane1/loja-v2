@@ -8,7 +8,7 @@ body {
     font-family: Arial, sans-serif; /* Fonte padrão que funciona em qualquer sistema */
     line-height: 1.6; /* Espaçamento entre linhas para legibilidade */
     color: #333; /* Cinza escuro para texto (menos cansativo que preto puro) */
-    background: #fff; /* Fundo branco para contraste */
+    background: #fff4e6; /* Fundo branco para contraste */
 }
 
 /* ===== HEADER FIXO ===== */
@@ -17,7 +17,7 @@ header {
     position: fixed; /* Fixa no topo ao rolar a página */
     top: 0;
     width: 100%;
-    background: #fff;
+    background: #fffbf3;
     padding: 15px 20px;
     border-bottom: 1px solid #eee; /* Linha sutil para separar do conteúdo */
     z-index: 100; /* Garante que fique acima de outros elementos */
